@@ -13,6 +13,7 @@ const ErrorPage = lazy(() => import("./Pages/ErrorPage"));
 const Play = lazy(() => import("./Pages/Play"));
 const LikedMovies = lazy(() => import("./Pages/LikedMovies"));
 const History = lazy(() => import("./Pages/History"));
+const Chatbot = lazy(() => import("./Pages/Chatbot"));
 
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthContext } from "./Context/UserContext";
@@ -20,6 +21,7 @@ import { getAuth, onAuthStateChanged } from "firebase/auth";
 import Loading from "./componets/Loading/Loading";
 import Navbar from "./componets/Header/Navbar";
 import NavbarWithoutUser from "./componets/Header/NavbarWithoutUser";
+import ChatbotButton from "./componets/ChatbotButton/ChatbotButton";
 
 function App() {
   const { User, setUser } = useContext(AuthContext);
@@ -34,6 +36,7 @@ function App() {
   return (
     <div>
       {User ? <Navbar/> : <NavbarWithoutUser/>}
+      {User && <ChatbotButton />}
       <Suspense replace fallback={<Loading />}>
         <Routes>
           <Route index path="/" element={User ? <Home /> : <Welcome />} />
@@ -46,6 +49,7 @@ function App() {
               <Route path="/mylist" element={<MyList />} />
               <Route path="/liked" element={<LikedMovies />} />
               <Route path="/history" element={<History />} />
+              <Route path="/chatbot" element={<Chatbot />} />
               <Route path="/play/:id" element={<Play />} />
             </>
           ) : null}

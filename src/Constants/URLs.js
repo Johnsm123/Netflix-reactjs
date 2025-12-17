@@ -11,3 +11,4 @@ export const War = `discover/movie?api_key=${API_KEY}&with_genres=10752`;
 export const trending = `trending/all/week?api_key=${API_KEY}&sort_by=popularity.desc&language=en-US`;
 export const trendingSeries = `/trending/tv/week?api_key=${API_KEY}&sort_by=popularity.desc&language=en-US`;
 export const UpcomingMovies = `/movie/upcoming?api_key=${API_KEY}&language=en-US`;
+export const searchMovies = `/search/multi?api_key=${API_KEY}&language=en-US`;
